@@ -1,6 +1,6 @@
 # Quant Portfolio
 
-Nine self-contained projects in quantitative finance, market risk and
+Ten self-contained projects in quantitative finance, market risk and
 econometrics, built on Brazilian market data (plus SPY options for the volatility
 smile). Each one implements the method from scratch, tests it against known
 answers, runs it on real data, and reports what the results do and do not show,
@@ -24,12 +24,14 @@ risk engines and machine learning in **Python**.
 | 7 | [Cointegration and pairs trading](07-pairs-cointegration/) | R | Engle-Granger, half-life, z-score strategy, out-of-sample stability | Honest negative result: 1 of 6 selected pairs still cointegrated; the strategy loses 0.9% a year after costs |
 | 8 | [Selic, inflation and the Taylor rule](08-selic-ipca-taylor/) | R | HAC regression, structural breaks, Johansen, VAR from scratch, Granger, IRF | Smoothing 0.97, long-run inflation response 1.7, breaks in 2006 and 2017; the price puzzle appears in the IRF |
 | 9 | [ML vs HAR for volatility](09-ml-volatility-forecast/) | Python | Walk-forward ML, QLIKE, Diebold-Mariano, permutation importance | Trees do not beat HAR and fail in the 2020 crash; a leverage feature helps the linear model |
+| 10 | [Soybean hedge and VaR](10-soybean-hedge-var/) | R | Minimum-variance hedge with CBOT futures and USD, Newey-West, calibration/test split, VaR and ES by 3 methods, Kupiec | Adding the USD leg lifts hedge effectiveness from 21% to 56% and cuts the 95% VaR by 33%; out of sample the 99% VaR of that hedge fails on basis risk (5 breaches vs 1.6 expected) |
 
 ## Data sources
 
-- Yahoo Finance (`yfinance` in Python, `quantmod` in R): Ibovespa, USD/BRL, Brazilian stocks, SPY options
+- Yahoo Finance (`yfinance` in Python, `quantmod` and `yfR` in R): Ibovespa, USD/BRL, Brazilian stocks, SPY options, CBOT soybean futures
 - Tesouro Transparente: Tesouro Direto prices and yields (LTN, NTN-F), used in projects 3, 4 and 6
-- Banco Central do Brasil, SGS API: Selic, IPCA, IBC-Br, exchange rate (project 8)
+- Banco Central do Brasil, SGS API: Selic, IPCA, IBC-Br, exchange rate (projects 8 and 10)
+- CEPEA/ESALQ: Paranagua soybean spot index, downloaded by hand from the CEPEA site (project 10)
 
 Raw downloads are cached in each project's `data/` folder (not versioned); the
 scripts fetch them on first run. Tables and figures are versioned in `results/`
@@ -49,7 +51,9 @@ R 4.5 or later:
 
 ```r
 install.packages(c("quantmod", "moments", "tseries", "urca", "sandwich", "lmtest",
-                   "car", "strucchange", "ggplot2", "dplyr", "tidyr", "jsonlite"))
+                   "car", "strucchange", "ggplot2", "dplyr", "tidyr", "jsonlite",
+                   "cli", "purrr", "readxl", "janitor", "lubridate", "broom", "texreg",
+                   "knitr", "yfR", "GetBCBData"))
 ```
 
 ## Running a project
@@ -60,14 +64,14 @@ processed data in `data/processed/` (parquet), tables in `tabs/` and figures in 
 (plotnine, 300 dpi). Open the project folder in your IDE as the working directory and run
 `00_run_all.py`, which runs the tests first and then the scripts in order.
 
-R projects (2, 4, 7, 8 and the R version of 1, in `01-returns-fat-tails/r/`) follow one
+R projects (2, 4, 7, 8, 10 and the R version of 1, in `01-returns-fat-tails/r/`) follow one
 layout: numbered scripts in the project root, helper functions in `R/` (one file per
 topic), raw data in `data/raw/`, processed data in `data/processed/`, tables in `tabs/`
 and figures in `figs/`. Open the project folder in your IDE as the working directory
-and run `00_run_all.R`. Project 2 also has `99_tests.R` with checks on known answers.
+and run `00_run_all.R`. Projects 2 and 10 also have `99_tests.R` with checks on known answers.
 
 Test counts: project 1: 17, project 3: 13, project 5: 24, project 6: 15,
-project 9: 8 (pytest); project 2: 8 checks (`99_tests.R`).
+project 9: 8 (pytest); project 2: 8 checks, project 10: 17 checks (`99_tests.R`).
 
 ## How the projects are built
 

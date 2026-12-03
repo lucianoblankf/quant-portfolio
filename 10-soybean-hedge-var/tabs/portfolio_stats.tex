@@ -1,0 +1,14 @@
+
+\begin{tabular}{llrrrrrrrrrrr}
+\toprule
+sample & portfolio & n & ann\_return & cum\_return & ann\_vol & return\_to\_risk & sortino & max\_drawdown & worst\_week & skewness & excess\_kurtosis & effectiveness\\
+\midrule
+calibration & Unhedged & 365 & 0.1094 & 1.1556 & 0.1809 & 0.6049 & 0.9209 & -0.3350 & -0.0991 & 0.0193 & 1.3185 & 0.0000\\
+calibration & CBOT hedge & 365 & 0.0803 & 0.7566 & 0.1611 & 0.4981 & 0.7633 & -0.2819 & -0.0694 & 0.1822 & 0.6811 & 0.2066\\
+calibration & CBOT + FX hedge & 365 & 0.0414 & 0.3369 & 0.1205 & 0.3433 & 0.5292 & -0.2154 & -0.0459 & 0.2956 & 0.5141 & 0.5562\\
+test & Unhedged & 156 & -0.0800 & -0.2134 & 0.1411 & -0.5668 & -0.6890 & -0.3532 & -0.0773 & -0.9388 & 2.1589 & 0.0000\\
+test & CBOT hedge & 156 & -0.0339 & -0.0968 & 0.1307 & -0.2595 & -0.3290 & -0.2821 & -0.0646 & -0.7353 & 1.3020 & 0.1422\\
+\addlinespace
+test & CBOT + FX hedge & 156 & -0.0263 & -0.0758 & 0.1200 & -0.2190 & -0.2840 & -0.2184 & -0.0631 & -0.6988 & 1.6988 & 0.2768\\
+\bottomrule
+\end{tabular}
