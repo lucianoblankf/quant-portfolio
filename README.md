@@ -2,9 +2,9 @@
 
 Eleven self-contained projects in quantitative finance, market risk and
 econometrics, built on Brazilian market and credit data (plus SPY options for the volatility
-smile). Each one implements the method from scratch, tests it against known
-answers, runs it on real data, and reports what the results do and do not show,
-including the negative ones.
+smile). Each one writes the core method itself (in projects 9 and 11, the evaluation
+around library models), tests it against known answers, runs it on real data, and
+reports what the results do and do not show, including the negative ones.
 
 By Luciano Blank Fonseca.
 
@@ -26,6 +26,42 @@ risk engines and machine learning in **Python**.
 | 9 | [ML vs HAR for volatility](09-ml-volatility-forecast/) | Python | Walk-forward ML, QLIKE, Diebold-Mariano, permutation importance | Trees do not beat HAR and fail in the 2020 crash; a leverage feature helps the linear model |
 | 10 | [Soybean hedge and VaR](10-soybean-hedge-var/) | R | Minimum-variance hedge with CBOT futures and USD, Newey-West, calibration/test split, VaR and ES by 3 methods, Kupiec | Adding the USD leg lifts hedge effectiveness from 21% to 56% and cuts the 95% VaR by 33%; out of sample the 99% VaR of that hedge fails on basis risk (5 breaches vs 1.6 expected) |
 | 11 | [Forecasting over-90 delinquency](11-delinquency-scr-forecast/) | Python | Segment panel from the central bank credit register (SCR.data), temporal partitions, isotonic calibration, segment bootstrap, persistence benchmark | Repeating today's delinquency rate already scores PR-AUC 0.904; the random forest adds 0.047 (95% interval 0.039 to 0.056), the logit 0.008, macro variables nothing; for entry into the risk range the forest scores 0.51 against 0.44 |
+
+## Repository layout
+
+Every project is a folder that runs on its own, with the project folder as the working directory:
+
+```text
+quant-portfolio/
+├── README.md                          this file
+├── requirements.txt                   Python dependencies (projects 1, 3, 5, 6, 9, 11)
+├── 01-returns-fat-tails/              Python, with an R version in r/
+├── 02-volatility-var-backtesting/     R
+├── 03-treasury-curve/                 Python
+├── 04-yield-curve-pca/                R
+├── 05-option-pricing/                 Python
+├── 06-mini-risk-engine/               Python
+├── 07-pairs-cointegration/            R
+├── 08-selic-ipca-taylor/              R
+├── 09-ml-volatility-forecast/         Python
+├── 10-soybean-hedge-var/              R
+└── 11-delinquency-scr-forecast/       Python
+```
+
+Inside a Python project (the R projects have the same shape, with helper functions in `R/` and, in
+projects 2 and 10, a `99_tests.R`):
+
+```text
+11-delinquency-scr-forecast/
+├── 00_run_all.py        runs the tests, then the numbered scripts in order
+├── 01_get_data.py ...   one step per script: data, models, evaluation, robustness, figures
+├── src/                 helper modules, one file per topic
+├── tests/               pytest checks on known answers and on past mistakes
+├── inputs/              the data used in the run (project 11 only, see Data sources)
+├── data/                raw and processed data, created on the first run, not versioned
+├── tabs/                result tables as .csv, .tex and .html
+└── figs/                figures, 300 dpi
+```
 
 ## Data sources
 
@@ -50,12 +86,16 @@ conda activate quant
 pip install -r requirements.txt
 ```
 
+The requirements are not pinned. The tests of all six Python projects pass with Python 3.12, pandas 3.1,
+scikit-learn 1.10 and plotnine 0.15.
+
 R 4.5 or later:
 
 ```r
 install.packages(c("quantmod", "moments", "tseries", "urca", "sandwich", "lmtest",
                    "car", "strucchange", "ggplot2", "dplyr", "tidyr", "jsonlite",
-                   "cli", "purrr", "readxl", "janitor", "lubridate", "broom", "texreg",
+                   "cli", "purrr", "readr", "readxl", "tibble", "janitor", "lubridate",
+                   "broom", "texreg",
                    "knitr", "yfR", "GetBCBData"))
 ```
 

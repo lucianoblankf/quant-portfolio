@@ -43,7 +43,7 @@ knitr, quantmod.
 
 **Clustering.** Ljung-Box on returns and on squared returns (10 lags) both
 reject with p below 0.0001; the squared returns have a long, slowly decaying
-ACF (`figures/acf_squared_returns.png`).
+ACF (`figs/acf_squared_returns.png`).
 
 **GARCH(1,1), full sample (2010-2026).**
 
@@ -72,7 +72,7 @@ breached 9 times in 248 days against 2.5 expected; the GARCH-t breached 6
 times, two of them on 9 and 12 March, the first days of the crash (a shock's
 first days cannot be forecast by any model that learns from the past).
 
-`figures/var_covid.png` shows the mechanism: the GARCH-t VaR jumps within days
+`figs/var_covid.png` shows the mechanism: the GARCH-t VaR jumps within days
 of the March 2020 shock and decays as volatility normalises, while the
 250-day historical VaR reacts late and stays inflated for a year after the
 crisis ended.

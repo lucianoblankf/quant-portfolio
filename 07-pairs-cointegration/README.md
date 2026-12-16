@@ -88,8 +88,8 @@ to 0.05). The pairs that survive have a hedge ratio near zero, meaning the
 By sub-period the portfolio Sharpe is 0.27 (2020-21), 0.12 (2022-23) and -0.65
 (2024 on): the relation decays as time passes since formation.
 
-Figures: `figures/spread_top_pair.png` (the best spread stops being stationary
-after formation), `figures/equity_curve.png`, `figures/adf_scan.png`.
+Figures: `figs/spread_top_pair.png` (the best spread stops being stationary
+after formation), `figs/equity_curve.png`, `figs/adf_scan.png`.
 
 ## Answers
 
