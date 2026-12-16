@@ -1,0 +1,31 @@
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>best_parameters</th>
+      <th>temporal_cv_pr_auc</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>logit</td>
+      <td>{'clf__alpha': 10.0}</td>
+      <td>0.3060</td>
+    </tr>
+    <tr>
+      <td>random_forest</td>
+      <td>{'clf__max_depth': 12, 'clf__min_samples_leaf': 20}</td>
+      <td>0.3289</td>
+    </tr>
+    <tr>
+      <td>gradient_boosting</td>
+      <td>{'clf__learning_rate': 0.05, 'clf__max_leaf_nodes': 15}</td>
+      <td>0.3286</td>
+    </tr>
+    <tr>
+      <td>minimal_logit</td>
+      <td>{'clf__alpha': 100.0}</td>
+      <td>0.2982</td>
+    </tr>
+  </tbody>
+</table>

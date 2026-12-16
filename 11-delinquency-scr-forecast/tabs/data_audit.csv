@@ -1,0 +1,12 @@
+item,value
+full_calendar_grid_rows,156492.0
+rows_from_2022_01,121716.0
+rows_with_delinquency_at_t,119033.0
+rows_with_t1_observed,115997.0
+rows_modelled,115997.0
+event_cut_delinquency_rate,0.10046410082975941
+segments,2888.0
+credit_features,15.0
+size_features,5.0
+macro_features,45.0
+missing_macro_values,0.0

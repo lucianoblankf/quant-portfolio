@@ -1,7 +1,7 @@
 # Quant Portfolio
 
-Ten self-contained projects in quantitative finance, market risk and
-econometrics, built on Brazilian market data (plus SPY options for the volatility
+Eleven self-contained projects in quantitative finance, market risk and
+econometrics, built on Brazilian market and credit data (plus SPY options for the volatility
 smile). Each one implements the method from scratch, tests it against known
 answers, runs it on real data, and reports what the results do and do not show,
 including the negative ones.
@@ -25,6 +25,7 @@ risk engines and machine learning in **Python**.
 | 8 | [Selic, inflation and the Taylor rule](08-selic-ipca-taylor/) | R | HAC regression, structural breaks, Johansen, VAR from scratch, Granger, IRF | Smoothing 0.97, long-run inflation response 1.7, breaks in 2006 and 2017; the price puzzle appears in the IRF |
 | 9 | [ML vs HAR for volatility](09-ml-volatility-forecast/) | Python | Walk-forward ML, QLIKE, Diebold-Mariano, permutation importance | Trees do not beat HAR and fail in the 2020 crash; a leverage feature helps the linear model |
 | 10 | [Soybean hedge and VaR](10-soybean-hedge-var/) | R | Minimum-variance hedge with CBOT futures and USD, Newey-West, calibration/test split, VaR and ES by 3 methods, Kupiec | Adding the USD leg lifts hedge effectiveness from 21% to 56% and cuts the 95% VaR by 33%; out of sample the 99% VaR of that hedge fails on basis risk (5 breaches vs 1.6 expected) |
+| 11 | [Forecasting over-90 delinquency](11-delinquency-scr-forecast/) | Python | Segment panel from the central bank credit register (SCR.data), temporal partitions, isotonic calibration, segment bootstrap, persistence benchmark | Repeating today's delinquency rate already scores PR-AUC 0.904; the random forest adds 0.047 (95% interval 0.039 to 0.056), the logit 0.008, macro variables nothing; for entry into the risk range the forest scores 0.51 against 0.44 |
 
 ## Data sources
 
@@ -32,10 +33,12 @@ risk engines and machine learning in **Python**.
 - Tesouro Transparente: Tesouro Direto prices and yields (LTN, NTN-F), used in projects 3, 4 and 6
 - Banco Central do Brasil, SGS API: Selic, IPCA, IBC-Br, exchange rate (projects 8 and 10)
 - CEPEA/ESALQ: Paranagua soybean spot index, downloaded by hand from the CEPEA site (project 10)
+- Banco Central do Brasil, SCR.data (open data on credit operations, aggregated by state, credit type and borrower size), plus monthly Selic, IPCA, unemployment, GDP and exchange-rate series (project 11)
 
 Raw downloads are cached in each project's `data/` folder (not versioned); the
-scripts fetch them on first run. Tables and figures are versioned in `results/`
-and `figures/`.
+scripts fetch them on first run. Tables and figures are versioned in `tabs/` and
+`figs/`. Project 11 is the exception: the monthly SCR.data files are about 300 MB each, so
+the aggregate and the macro series used in the run are versioned in its `inputs/` folder.
 
 ## Setup
 
@@ -58,7 +61,7 @@ install.packages(c("quantmod", "moments", "tseries", "urca", "sandwich", "lmtest
 
 ## Running a project
 
-Python projects (1, 3, 5, 6, 9) follow one layout: numbered scripts in the project root,
+Python projects (1, 3, 5, 6, 9, 11) follow one layout: numbered scripts in the project root,
 helper modules in `src/` (one file per topic), tests in `tests/`, raw data in `data/raw/`,
 processed data in `data/processed/` (parquet), tables in `tabs/` and figures in `figs/`
 (plotnine, 300 dpi). Open the project folder in your IDE as the working directory and run
@@ -71,7 +74,7 @@ and figures in `figs/`. Open the project folder in your IDE as the working direc
 and run `00_run_all.R`. Projects 2 and 10 also have `99_tests.R` with checks on known answers.
 
 Test counts: project 1: 17, project 3: 13, project 5: 24, project 6: 15,
-project 9: 8 (pytest); project 2: 8 checks, project 10: 17 checks (`99_tests.R`).
+project 9: 8, project 11: 8 (pytest); project 2: 8 checks, project 10: 17 checks (`99_tests.R`).
 
 ## How the projects are built
 

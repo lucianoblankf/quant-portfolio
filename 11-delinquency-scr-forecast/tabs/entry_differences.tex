@@ -1,0 +1,50 @@
+\begin{tabular}{llllrrrr}
+\toprule
+sample & a & b & metric & difference & ci_lo & ci_hi & excludes_zero \\
+\midrule
+validation & random_forest & logit & pr_auc & 0.0249 & -0.0244 & 0.0690 & False \\
+validation & random_forest & logit & roc_auc & 0.0206 & 0.0076 & 0.0363 & True \\
+validation & random_forest & logit & brier & -0.0004 & -0.0010 & 0.0002 & False \\
+validation & random_forest & persistence & pr_auc & 0.0681 & 0.0134 & 0.1113 & True \\
+validation & random_forest & persistence & roc_auc & 0.1032 & 0.0656 & 0.1424 & True \\
+validation & logit & persistence & pr_auc & 0.0432 & -0.0233 & 0.1025 & False \\
+validation & logit & persistence & roc_auc & 0.0826 & 0.0502 & 0.1174 & True \\
+validation & random_forest & minimal_logit & pr_auc & 0.0435 & -0.0054 & 0.0898 & False \\
+validation & random_forest & minimal_logit & roc_auc & 0.0736 & 0.0426 & 0.1065 & True \\
+validation & random_forest & minimal_logit & brier & -0.0004 & -0.0011 & 0.0003 & False \\
+validation & logit & minimal_logit & pr_auc & 0.0185 & -0.0283 & 0.0630 & False \\
+validation & logit & minimal_logit & roc_auc & 0.0529 & 0.0228 & 0.0835 & True \\
+validation & logit & minimal_logit & brier & -0.0000 & -0.0006 & 0.0005 & False \\
+validation & gradient_boosting & random_forest & pr_auc & 0.0301 & -0.0109 & 0.0759 & False \\
+validation & gradient_boosting & random_forest & roc_auc & 0.0081 & 0.0034 & 0.0139 & True \\
+validation & gradient_boosting & random_forest & brier & -0.0006 & -0.0011 & -0.0001 & True \\
+validation & random_forest & random_forest_no_macro & pr_auc & 0.0115 & -0.0205 & 0.0376 & False \\
+validation & random_forest & random_forest_no_macro & roc_auc & 0.0004 & -0.0023 & 0.0035 & False \\
+validation & random_forest & random_forest_no_macro & brier & -0.0000 & -0.0003 & 0.0003 & False \\
+validation & logit & logit_no_macro & pr_auc & -0.0047 & -0.0274 & 0.0174 & False \\
+validation & logit & logit_no_macro & roc_auc & 0.0027 & -0.0013 & 0.0078 & False \\
+validation & logit & logit_no_macro & brier & 0.0003 & -0.0000 & 0.0005 & False \\
+test & random_forest & logit & pr_auc & 0.0707 & 0.0408 & 0.1040 & True \\
+test & random_forest & logit & roc_auc & 0.0199 & 0.0118 & 0.0288 & True \\
+test & random_forest & logit & brier & -0.0002 & -0.0010 & 0.0005 & False \\
+test & random_forest & persistence & pr_auc & 0.0675 & 0.0281 & 0.1052 & True \\
+test & random_forest & persistence & roc_auc & 0.0925 & 0.0734 & 0.1123 & True \\
+test & logit & persistence & pr_auc & -0.0032 & -0.0579 & 0.0429 & False \\
+test & logit & persistence & roc_auc & 0.0726 & 0.0570 & 0.0887 & True \\
+test & random_forest & minimal_logit & pr_auc & 0.0974 & 0.0677 & 0.1314 & True \\
+test & random_forest & minimal_logit & roc_auc & 0.0588 & 0.0444 & 0.0752 & True \\
+test & random_forest & minimal_logit & brier & -0.0034 & -0.0042 & -0.0027 & True \\
+test & logit & minimal_logit & pr_auc & 0.0268 & -0.0094 & 0.0638 & False \\
+test & logit & minimal_logit & roc_auc & 0.0389 & 0.0265 & 0.0538 & True \\
+test & logit & minimal_logit & brier & -0.0032 & -0.0042 & -0.0022 & True \\
+test & gradient_boosting & random_forest & pr_auc & -0.0141 & -0.0391 & 0.0091 & False \\
+test & gradient_boosting & random_forest & roc_auc & 0.0028 & -0.0014 & 0.0076 & False \\
+test & gradient_boosting & random_forest & brier & 0.0009 & 0.0004 & 0.0015 & True \\
+test & random_forest & random_forest_no_macro & pr_auc & -0.0132 & -0.0287 & 0.0031 & False \\
+test & random_forest & random_forest_no_macro & roc_auc & -0.0011 & -0.0033 & 0.0012 & False \\
+test & random_forest & random_forest_no_macro & brier & -0.0007 & -0.0010 & -0.0003 & True \\
+test & logit & logit_no_macro & pr_auc & -0.0069 & -0.0227 & 0.0072 & False \\
+test & logit & logit_no_macro & roc_auc & -0.0002 & -0.0022 & 0.0017 & False \\
+test & logit & logit_no_macro & brier & -0.0025 & -0.0032 & -0.0018 & True \\
+\bottomrule
+\end{tabular}

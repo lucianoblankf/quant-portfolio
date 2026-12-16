@@ -1,0 +1,5 @@
+model,best_parameters,temporal_cv_pr_auc
+logit,{'clf__alpha': 10.0},0.9518312095732335
+random_forest,"{'clf__max_depth': None, 'clf__min_samples_leaf': 20}",0.9805673605009959
+gradient_boosting,"{'clf__learning_rate': 0.05, 'clf__max_leaf_nodes': 31}",0.9817322620049812
+minimal_logit,{'clf__alpha': 100.0},0.9543726322371878
